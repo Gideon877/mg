@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Memory Game - 320x480</title>
+
     <style>
         body {
             margin: 0;
@@ -13,68 +14,71 @@
             overflow: hidden;
             font-family: Arial, sans-serif;
         }
-        
-        #game-container {
-            width: 100%;
-            height: 100%;
-            position: relative;
-        }
-        
-        #preloader {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
+        html, body {
+            width: 320px;
+            height: 480px;
+            margin: 0;
+            padding: 0;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: white;
-            z-index: 1000;
+            background: #111428;
         }
-        
+
+        #game-container {
+            width: 320px;
+            height: 480px;
+            position: relative;
+        }
+
+        /* Override forced 300x250 */
+        .memory-game-container {
+            width: 100% !important;
+            height: 100% !important;
+            margin-top: 0 !important;
+        }
+
+        #preloader {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg,#667eea,#764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color:white;
+            z-index:1000;
+        }
+
         .loader-spinner {
             width: 30px;
             height: 30px;
-            border: 3px solid rgba(255,255,255,0.3);
+            border: 3px solid rgba(255,255,255,.3);
             border-radius: 50%;
             border-top-color: white;
             animation: spin 1s ease-in-out infinite;
         }
-        
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
     </style>
+
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
     <div id="game-container">
-        <div id="preloader">
-            <div class="loader-spinner"></div>
-        </div>
-        <div id="memory-game" class="memory-game" style="display: none;"></div>
+        <div id="preloader"><div class="loader-spinner"></div></div>
+        <div id="memory-game" class="memory-game" style="display:none;"></div>
     </div>
 
     <script src="js/game.js"></script>
     <script>
-        let game;
-        
         function initGame() {
-            const gameElement = document.getElementById('memory-game');
-            gameElement.style.display = 'flex';
-            
-            game = new MemoryGame(gameElement, {
-                rows: 4,
-                cols: 4,
-                pairs: 8
-            });
-            
+            document.getElementById('memory-game').style.display = 'block';
             document.getElementById('preloader').style.display = 'none';
+            window.game = new MemoryGame('memory-game');
         }
-        
-        setTimeout(initGame, 1000);
+        document.addEventListener('DOMContentLoaded', () => setTimeout(initGame, 1000));
     </script>
 </body>
 </html>

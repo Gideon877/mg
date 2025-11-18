@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html>
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,13 +14,16 @@
             overflow: hidden;
             font-family: Arial, sans-serif;
         }
-        
+
+
+
+
         #game-container {
             width: 100%;
             height: 100%;
             position: relative;
         }
-        
+
         #preloader {
             position: absolute;
             top: 0;
@@ -33,22 +37,25 @@
             color: white;
             z-index: 1000;
         }
-        
+
         .loader-spinner {
             width: 30px;
             height: 30px;
-            border: 3px solid rgba(255,255,255,0.3);
+            border: 3px solid rgba(255, 255, 255, 0.3);
             border-radius: 50%;
             border-top-color: white;
             animation: spin 1s ease-in-out infinite;
         }
-        
+
         @keyframes spin {
-            to { transform: rotate(360deg); }
+            to {
+                transform: rotate(360deg);
+            }
         }
     </style>
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
     <div id="game-container">
         <div id="preloader">
@@ -59,20 +66,21 @@
 
     <script src="js/game.js"></script>
     <script>
-        let game;
+        window.game = null;
         function initGame() {
             const gameElement = document.getElementById('memory-game');
-            gameElement.style.display = 'flex';
-            game = new MemoryGame(gameElement, {
-                rows: 3,
-                cols: 4,
-                pairs: 6
-            });
-            
-            document.getElementById('preloader').style.display = 'none';
+            const preloader = document.getElementById('preloader');
+            window.game = new MemoryGame('memory-game');
+
+            if (gameElement) gameElement.style.display = 'block';
+            if (preloader) preloader.style.display = 'none';
         }
-        
-        setTimeout(initGame, 1000);
+
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(initGame, 1000);
+        });
+
     </script>
 </body>
+
 </html>
